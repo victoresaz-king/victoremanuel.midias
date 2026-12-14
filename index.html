@@ -58,6 +58,35 @@ header,main,footer{position:relative;z-index:1}
 .avw:after{animation-delay:1.5s}
 @keyframes ring{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.5);opacity:0}}
 @keyframes beat{0%,100%{transform:scale(1)}8%{transform:scale(1.03)}16%{transform:scale(1)}}
+/* botões escuros com logos coloridos */
+.links .lk{background:#141414;color:#fff;text-shadow:none;border:1px solid rgba(255,255,255,.08);box-shadow:0 6px 18px rgba(16,16,16,.18)}
+.links .lk small{color:#b8b8b8;opacity:1}
+.links .lk:hover{filter:none;transform:translateY(-2px);border-color:rgba(255,255,255,.24)}
+.links .lk .ic{color:#fff}
+.links .or .ic{background:linear-gradient(135deg,#00BFFF,#0079C8);box-shadow:0 0 16px rgba(0,191,255,.45)}
+.links .wa .ic{background:linear-gradient(135deg,#2DDC74,#16834A);box-shadow:0 0 16px rgba(37,211,102,.4)}
+.links .ig .ic{background:linear-gradient(45deg,#FEDA75,#FA7E1E 30%,#D62976 60%,#962FBF 80%,#4F5BD5);box-shadow:0 0 14px rgba(214,41,118,.35)}
+.links .yl .ic{background:linear-gradient(135deg,#FFC21A,#F07828);color:#101010;box-shadow:0 0 16px rgba(255,194,26,.45)}
+.links .or{border-color:rgba(0,191,255,.55);box-shadow:0 0 0 1px rgba(0,191,255,.12),0 8px 24px rgba(0,191,255,.22)}
+.links .wa{border-color:rgba(37,211,102,.55);box-shadow:0 0 0 1px rgba(37,211,102,.12),0 8px 24px rgba(37,211,102,.22)}
+.links .yl{border-color:rgba(255,194,26,.6);box-shadow:0 0 0 1px rgba(255,194,26,.12),0 8px 24px rgba(255,194,26,.2)}
+.links .yl:after{background:linear-gradient(100deg,transparent 30%,rgba(255,194,26,.2) 50%,transparent 70%)}
+/* destaque intermitente (reflexo a cada 2s, intercalado) + botão amarelo preto */
+.links .lk{position:relative;overflow:hidden}
+.links .or,.links .wa,.links .yl{border-color:rgba(255,255,255,.08);box-shadow:0 6px 18px rgba(16,16,16,.18)}
+.links .or:after,.links .wa:after,.links .yl:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.2) 50%,transparent 70%);transform:translateX(-130%);animation:sweep 6s ease-in-out infinite;pointer-events:none}
+.links .or:after{animation-delay:0s}.links .wa:after{animation-delay:2s}.links .yl:after{animation-delay:4s}
+@keyframes sweep{0%{transform:translateX(-130%)}16%,100%{transform:translateX(130%)}}
+.links .wa{animation:wapulse 6s ease-out 2s infinite}
+@keyframes wapulse{0%,100%{box-shadow:0 6px 18px rgba(16,16,16,.18),0 0 0 0 rgba(37,211,102,0)}8%{box-shadow:0 6px 18px rgba(16,16,16,.18),0 0 0 0 rgba(37,211,102,.5)}30%{box-shadow:0 6px 18px rgba(16,16,16,.18),0 0 0 14px rgba(37,211,102,0)}}
+.links .wa .ic{animation:icbeat 6s ease-in-out 2s infinite}
+@keyframes icbeat{0%,14%,100%{transform:scale(1)}5%{transform:scale(1.14)}9%{transform:scale(1)}11%{transform:scale(1.1)}}
+.pop{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:35;width:min(340px,calc(100vw - 28px));display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:#141414;color:#fff;border:1px solid rgba(255,255,255,.1);box-shadow:0 10px 30px rgba(16,16,16,.3);transform:translate(-50%,170%);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s;pointer-events:none}
+.pop.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.pi{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#00BFFF,#0079C8);flex:none;font-size:1.05rem}
+.pop b{display:block;font:600 .84rem/1.25 var(--head)}.pop small{display:block;font-size:.74rem;color:#b8b8b8;line-height:1.3}
+@media(prefers-reduced-motion:reduce){.links .lk,.links .lk:after,.links .wa .ic{animation:none!important}.pop{transform:translate(-50%,0)!important}}
+.links .lk.yl{background:#141414;color:#fff;border-color:rgba(255,255,255,.08)}
 /* SECTIONS */
 section{padding:84px 0}
 .eyebrow{font:500 .72rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acc2);display:flex;align-items:center;gap:10px}
@@ -207,6 +236,7 @@ footer .c{font-size:.78rem;opacity:.7}
  </div>
 </footer>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Visualizador de fotos"><button class="lb-x" id="lb-x" aria-label="Fechar">×</button><button class="lb-p" id="lb-p" aria-label="Foto anterior">‹</button><img id="lb-i" alt=""><button class="lb-n" id="lb-n" aria-label="Próxima foto">›</button><p id="lb-c"></p></div>
+<a class="pop" id="pop" href="#" target="_blank" rel="noopener"><span class="pi"><svg class="ico" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg></span><span><b id="pop-t"></b><small id="pop-s"></small></span></a>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -220,11 +250,20 @@ const CONFIG = {
   mensagemAjuda: "Olá, Victor! Não encontrei o que procurava no seu site e gostaria de conversar.",
   instagram: "https://www.instagram.com/victoremanuel.midias/",
   local: "DIVINÓPOLIS E REGIÃO · MG",
+  avisosIntervalo: 10000,   // tempo entre o início de cada aviso (ms)
+  avisosDuracao: 8000,      // tempo que cada aviso fica na tela (ms)
+  // Avisos que aparecem de baixo para cima, um por vez. link: "banlek", "wa" ou "ig".
+  // Se quiser avisos de compra, use apenas compras REAIS (de preferência sem sobrenome ou com autorização do cliente).
+  avisos: [
+    { t: "Suas fotos estão na Banlek", s: "Clique na caixa acima.", link: "banlek" },
+    { t: "Não achou a sua foto?", s: "Chame no WhatsApp que eu te ajudo.", link: "wa" },
+    { t: "Quer me contratar para algum evento, jogo ou comemoração?", s: "Toque aqui e fale comigo no WhatsApp.", link: "wa" }
+  ],
   sobre: [
-    "Sou Victor Emanuel, formado em Marketing e apaixonado por comunicação, criatividade e pelo poder das imagens de contar histórias.",
-    "Atuo na área audiovisual, com foco em fotografia, produção de vídeos, captação de conteúdo e Storymaker.",
-    "Desenvolvo projetos para empresas, marcas, profissionais e eventos, unindo meu olhar estratégico do Marketing à sensibilidade do audiovisual.",
-    "Meu objetivo é transformar ideias, experiências e momentos em conteúdos autênticos, criativos e cheios de significado."
+    "Sou Victor Emanuel, formado em Marketing e, desde 2020, apaixonado pelo poder das imagens de contar histórias.",
+    "No audiovisual, atuo com fotografia em diversas áreas, produção de vídeos, captação e storytelling, com um olhar que vai muito além do óbvio. Enquanto muita gente só registra por registrar, a minha base no Marketing me permite enxergar o que realmente valoriza cada cena, desperta emoção e faz o público parar para olhar.",
+    "Eu ajudo marcas, profissionais, festas e eventos a ganharem vida e destaque com verdade e estratégia, transformando projetos, celebrações e momentos únicos em conteúdos autênticos, desejáveis e impossíveis de ignorar.",
+    "Vai ser um prazer transformar o seu momento em imagem. Espero te ver através das minhas lentes."
   ],
   servicos: [
     ["Fotografia profissional","Fotografias profissionais para eventos, empresas, profissionais, produtos e momentos especiais.","<path d='M3 8h4l2-3h6l2 3h4v11H3z'/><circle cx='12' cy='13' r='3.5'/>"],
@@ -301,6 +340,16 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
   els.forEach((el, i) => { el.style.transitionDelay = (i % 3) * 70 + "ms"; io.observe(el); });
 } else els.forEach(el => el.classList.add("in"));
+
+const pop = $("#pop"); let pn = 0;
+function showPop() {
+  if (document.hidden || !CONFIG.avisos.length) return;
+  const a = CONFIG.avisos[pn++ % CONFIG.avisos.length];
+  $("#pop-t").textContent = a.t; $("#pop-s").textContent = a.s || "";
+  pop.href = a.link === "banlek" ? (BANLEEK_URL || "#") : (a.link === "ig" ? CONFIG.instagram : WA);
+  pop.classList.add("on"); setTimeout(() => pop.classList.remove("on"), CONFIG.avisosDuracao);
+}
+setTimeout(() => { showPop(); setInterval(showPop, CONFIG.avisosIntervalo); }, 6000);
 
 (function(){const c=document.getElementById("bg"),x=c.getContext("2d"),av=document.getElementById("foto");
 let w,h,n=[],lw=0,dpr=Math.min(devicePixelRatio||1,2),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
